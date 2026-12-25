@@ -77,7 +77,7 @@ Let's inspect what each grader checks:
 
 ### Grader 4: `free_cash_flow` (Weight: 10 pts)
 - **Dimension**: Formula Correctness
-- **What it checks**: Verifies $\text{NOPAT} = \text{EBIT} \times (1 - t)$, $\text{Capex} = 4.5\% \times \text{Revenue}$, $\Delta\text{NWC} = \text{NWC}_t - \text{NWC}_{t-1}$, and $\text{UFCF} = \text{NOPAT} + \text{D&A} - \text{Capex} - \Delta\text{NWC}$.
+- **What it checks**: Verifies $\text{NOPAT} = \text{EBIT} \times (1 - t)$, $\text{Capex} = 4.5\% \times \text{Revenue}$, $`\Delta\text{NWC} = \text{NWC}_t - \text{NWC}_{t-1}`$, and $\text{UFCF} = \text{NOPAT} + \text{D&A} - \text{Capex} - \Delta\text{NWC}$.
 - **Correct Example**: 2026E UFCF = $\$105.30 + \$43.20 - \$48.60 - \$9.60 = \$90.30\text{mm}$.
 - **Failure Example**: Doubling Capex ($97.20mm) due to terminology confusion (`FCF_CAPEX_DOUBLE_COUNTED`).
 
@@ -85,7 +85,7 @@ Let's inspect what each grader checks:
 
 ### Grader 5: `wacc` (Weight: 8 pts)
 - **Dimension**: Corporate Finance Formula
-- **What it checks**: Re-derives CAPM cost of equity ($K_e$), after-tax cost of debt ($K_d(1-t)$), capital structure weights ($W_e + W_d = 1.0$), and blended WACC.
+- **What it checks**: Re-derives CAPM cost of equity ($K_e$), after-tax cost of debt ($`K_d(1-t)`$), capital structure weights ($W_e + W_d = 1.0$), and blended WACC.
 - **Correct Example**: $\text{WACC} = 0.78(10.59\%) + 0.22(4.65\%) = 9.2832\%$.
 - **Failure Example**: Using pre-tax debt ($6.2\%$) yielding wrong WACC of $9.6242\%$ (`WACC_PRETAX_DEBT`).
 
@@ -93,7 +93,7 @@ Let's inspect what each grader checks:
 
 ### Grader 6: `terminal_value` (Weight: 7 pts)
 - **Dimension**: Valuation Formula & Discounting
-- **What it checks**: Ensures Gordon Growth is applied ($TV = FCF_{T+1}/(WACC - g)$), $g < WACC$, and critically, that $TV$ is **discounted to the valuation date** by $(1+WACC)^5$.
+- **What it checks**: Ensures Gordon Growth is applied ($`TV = FCF_{T+1}/(WACC - g)`$), $g < WACC$, and critically, that $TV$ is **discounted to the valuation date** by $(1+WACC)^5$.
 - **Correct Example**: $\text{PV}(TV) = \$2,003.78 \times 0.641554 = \$1,285.53\text{mm}$.
 - **Failure Example**: Using $\$2,003.78\text{mm}$ undiscounted as PV (`TV_NOT_DISCOUNTED`).
 
